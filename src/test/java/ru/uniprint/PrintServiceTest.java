@@ -12,7 +12,10 @@ class PrintServiceTest {
         service = new PrintService();
         service.clearHistory();
     }
-
+    @Test
+    void studentDiscountAppliesOnlyToPrinting() {
+        assertAmount(235.0, service.submit("COLOR", 10, "STUDENT", true, false));
+    }
     @Test
     void blackAndWhiteForStaff() {
         assertAmount(50.0, service.submit("BW", 10, "STAFF", false, false));

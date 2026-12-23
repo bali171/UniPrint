@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrintService {
-    private final List<String> history = new ArrayList<>();
+    private final List<PrintOrder> history = new ArrayList<>();
 
     public String submit(
             String type,
@@ -19,7 +19,7 @@ public class PrintService {
         double total = calculatePrice(
                 type, pages, customer, urgent, delivery);
 
-        String order = type + ";" + pages + ";" + customer + ";" + total;
+        PrintOrder order = new PrintOrder(type, pages, customer, total);
         history.add(order);
 
         return "OK:" + String.format(java.util.Locale.US, "%.2f", total);
@@ -70,12 +70,12 @@ public class PrintService {
         return total;
     }
 
-    public List<String> getHistory() {
+    public List<PrintOrder> getHistory() {
         return List.copyOf(history);
     }
 
     public void printReport() {
-        for (String order : history) {
+        for (PrintOrder order : history) {
             System.out.println(order);
         }
     }

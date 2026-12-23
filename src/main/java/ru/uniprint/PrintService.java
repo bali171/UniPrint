@@ -1,3 +1,4 @@
+
 package ru.uniprint;
 
 import java.util.ArrayList;
@@ -12,44 +13,44 @@ public class PrintService {
             String customer,
             boolean urgent,
             boolean delivery) {
-        try {
-            double total = 0;
 
-            if (type.equals("BW")) {
-                total = pages * 5;
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (urgent) {
-                    total += 100;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            } else {
-                total = pages * 15;
-                if (urgent) {
-                    total += 100;
-                }
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            }
-
-            String order = type + ";" + pages
-                    + ";" + customer + ";" + total;
-            history.add(order);
-
-            System.out.println("Order created");
-            System.out.println("Price: " + total);
-
-            return "OK:" + total;
-        } catch (Exception e) {
-            return "OK";
+        if (type == null || customer == null) {
+            throw new IllegalArgumentException("Type and customer cannot be null");
         }
+
+        if (!type.equals("BW") && !type.equals("COLOR")) {
+            throw new IllegalArgumentException("Unknown print type");
+        }
+
+        if (!customer.equals("STUDENT") && !customer.equals("STAFF")) {
+            throw new IllegalArgumentException("Unknown customer");
+        }
+
+        if (pages < 1 || pages > 500) {
+            throw new IllegalArgumentException("Pages must be between 1 and 500");
+        }
+
+        double pricePerPage = type.equals("BW") ? 5 : 15;
+        double printingCost = pages * pricePerPage;
+
+        if (customer.equals("STUDENT")) {
+            printingCost *= 0.9;
+        }
+
+        double total = printingCost;
+
+        if (urgent) {
+            total += 100;
+        }
+
+        if (delivery) {
+            total += 200;
+        }
+
+        String order = type + ";" + pages + ";" + customer + ";" + total;
+        history.add(order);
+
+        return "OK:" + String.format(java.util.Locale.US, "%.2f", total);
     }
 
     public void printReport() {

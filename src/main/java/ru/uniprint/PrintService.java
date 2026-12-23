@@ -74,10 +74,14 @@ public class PrintService {
         return List.copyOf(history);
     }
 
-    public void printReport() {
+    public String getReport() {
+        StringBuilder report = new StringBuilder();
+
         for (PrintOrder order : history) {
-            System.out.println(order);
+            report.append(order).append(System.lineSeparator());
         }
+
+        return report.toString();
     }
 
     public void clearHistory() {

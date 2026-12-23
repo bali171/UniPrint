@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrintService {
-    public static List<String> history = new ArrayList<>();
+    private final List<String> history = new ArrayList<>();
 
     public String submit(
             String type,
@@ -51,6 +51,10 @@ public class PrintService {
         history.add(order);
 
         return "OK:" + String.format(java.util.Locale.US, "%.2f", total);
+    }
+
+    public List<String> getHistory() {
+        return List.copyOf(history);
     }
 
     public void printReport() {

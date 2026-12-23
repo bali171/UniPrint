@@ -35,4 +35,11 @@ class PrintServiceTest {
         assertTrue(result.startsWith("OK:"));
         assertEquals(expected, Double.parseDouble(result.substring(3)), 0.000001);
     }
+    @Test
+    void invalidPageCountIsRejected() {
+        assertThrows(IllegalArgumentException.class,
+            () -> service.submit("BW", 0, "STAFF", false, false));
+
+        assertTrue(PrintService.history.isEmpty());
+    }
 }

@@ -42,4 +42,11 @@ class PrintServiceTest {
 
         assertTrue(PrintService.history.isEmpty());
     }
+    @Test
+    void unknownPrintTypeIsRejected() {
+        assertThrows(IllegalArgumentException.class,
+            () -> service.submit("PHOTO", 10, "STAFF", false, false));
+
+        assertTrue(PrintService.history.isEmpty());
+    }
 }

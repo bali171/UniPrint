@@ -1,20 +1,19 @@
-
 package ru.uniprint;
 
 public class PrintOrder {
-    private final String type;
+    private final PrintType type;
     private final int pages;
-    private final String customer;
+    private final CustomerType customer;
     private final double total;
 
-    public PrintOrder(String type, int pages, String customer, double total) {
+    public PrintOrder(PrintType type, int pages, CustomerType customer, double total) {
         this.type = type;
         this.pages = pages;
         this.customer = customer;
         this.total = total;
     }
 
-    public String getType() {
+    public PrintType getType() {
         return type;
     }
 
@@ -22,7 +21,7 @@ public class PrintOrder {
         return pages;
     }
 
-    public String getCustomer() {
+    public CustomerType getCustomer() {
         return customer;
     }
 

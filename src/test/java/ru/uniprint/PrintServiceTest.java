@@ -1,4 +1,3 @@
-
 package ru.uniprint;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -18,75 +17,64 @@ class PrintServiceTest {
     @Test
     void blackAndWhiteForStaff() {
         assertAmount(50.0,
-                service.submit("BW", 10, "STAFF", false, false));
+                service.submit(PrintType.BW, 10, CustomerType.STAFF, false, false));
     }
 
     @Test
     void blackAndWhiteForStudent() {
         assertAmount(45.0,
-                service.submit("BW", 10, "STUDENT", false, false));
+                service.submit(PrintType.BW, 10, CustomerType.STUDENT, false, false));
     }
 
     @Test
     void colorWithDelivery() {
         assertAmount(350.0,
-                service.submit("COLOR", 10, "STAFF", false, true));
+                service.submit(PrintType.COLOR, 10, CustomerType.STAFF, false, true));
     }
 
     @Test
     void studentDiscountAppliesOnlyToPrinting() {
         assertAmount(235.0,
-                service.submit("COLOR", 10, "STUDENT", true, false));
+                service.submit(PrintType.COLOR, 10, CustomerType.STUDENT, true, false));
     }
 
     @Test
     void minimumPageCountIsAccepted() {
         assertAmount(5.0,
-                service.submit("BW", 1, "STAFF", false, false));
+                service.submit(PrintType.BW, 1, CustomerType.STAFF, false, false));
     }
 
     @Test
     void maximumPageCountIsAccepted() {
         assertAmount(2500.0,
-                service.submit("BW", 500, "STAFF", false, false));
+                service.submit(PrintType.BW, 500, CustomerType.STAFF, false, false));
     }
 
     @Test
     void zeroPagesAreRejected() {
-        assertRejected("BW", 0, "STAFF");
+        assertRejected(PrintType.BW, 0, CustomerType.STAFF);
     }
 
     @Test
     void moreThan500PagesAreRejected() {
-        assertRejected("BW", 501, "STAFF");
-    }
-
-    @Test
-    void unknownPrintTypeIsRejected() {
-        assertRejected("PHOTO", 10, "STAFF");
-    }
-
-    @Test
-    void unknownCustomerIsRejected() {
-        assertRejected("BW", 10, "GUEST");
+        assertRejected(PrintType.BW, 501, CustomerType.STAFF);
     }
 
     @Test
     void nullPrintTypeIsRejected() {
-        assertRejected(null, 10, "STAFF");
+        assertRejected(null, 10, CustomerType.STAFF);
     }
 
     @Test
     void nullCustomerIsRejected() {
-        assertRejected("BW", 10, null);
+        assertRejected(PrintType.BW, 10, null);
     }
 
-    private void assertRejected(String type, int pages, String customer) {
+    private void assertRejected(PrintType type, int pages, CustomerType customer) {
         assertThrows(IllegalArgumentException.class,
                 () -> service.submit(type, pages, customer, false, false));
 
-        assertTrue(service.getHistory().isEmpty(),
-                "Rejected order must not be saved");
+        assertTrue(service.getHistory().isEmpty());
     }
 
     private void assertAmount(double expected, String result) {
